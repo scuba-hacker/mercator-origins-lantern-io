@@ -102,7 +102,7 @@ Adafruit_NeoPixel strip(NEOPIXEL_LED_COUNT, NEOPIXEL_GPIO, NEO_GRB + NEO_KHZ800)
 
 int globalOffset = 0;
 const int daytimeBrightness = 255;
-const int nighttimeBrightness = 50;
+const int nighttimeBrightness = 50;     // not currently used
 const int rainbowBrightness = 30;       // 65mA for 30, set at 255 current is   210mA
 const int minimumBrightness = 1;        // if 0 then the brightness scaling is not applied
 
@@ -513,6 +513,10 @@ void loop()
       strip.fill(strip.Color(0,0,0),0,8);
       lastLemonStatus = LC_NONE;
       flushLemonStatus();
+
+      if (useAsyncAnimations) {
+        stopCurrentAnimation();
+      }
     }
     
     circuitBreakerTripped = !circuitBreakerTripped;
@@ -587,7 +591,7 @@ void loop()
     case LC_NONE | LC_DIVE_IN_PROGRESS:
     {
       if (useAsyncAnimations) {
-        if (circuitBreakerTripped || lastLemonStatus & LC_DIVE_IN_PROGRESS)    // Rotating single low brightness LED
+        if (lastLemonStatus & LC_DIVE_IN_PROGRESS)    // Rotating single low brightness LED
         {
           if (!isAnimationActive()) {
             startAnimation(ANIM_FLASH_SINGLE, strip.Color(0,10,0), 0, 0, 0, 200, 0, -1);
@@ -595,14 +599,13 @@ void loop()
         }
         else                           // All pixels low brightness LED flash
         {
-          // Use proper blink animation
           if (!isAnimationActive()) {
             startAnimation(ANIM_BLINK_ALL, strip.Color(0,10,0), 0, 0, 0, 100, 0, -1);
           }
         }
       } else {
         // Original synchronous code
-        if (circuitBreakerTripped || lastLemonStatus & LC_DIVE_IN_PROGRESS)    // Rotating single low brightness LED
+        if (lastLemonStatus & LC_DIVE_IN_PROGRESS)    // Rotating single low brightness LED
         {
           flashAndPauseNextPixel(strip.Color(0,10,0), 200);
         }

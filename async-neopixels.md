@@ -201,7 +201,7 @@ The system maps device status to specific animations:
 | LC_GOOD_FIX | ANIM_CHASE | Green gradient | Chase pattern with good GPS fix |
 | LC_NO_INTERNET | ANIM_CHASE | Blue/Magenta | Chase pattern when no internet |
 | LC_ALL_OFF | ANIM_ALL_OFF | Off | Turn off all LEDs |
-| LC_NONE | ANIM_FLASH_SINGLE | Red | Single LED flash (no communication) |
+| LC_NONE | ANIM_BLINK_ALL | Red | All LED blink when idle or circuit breaker is tripped outside dive mode |
 
 ### Dive Mode Variants
 

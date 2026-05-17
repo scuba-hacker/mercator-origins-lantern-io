@@ -71,7 +71,7 @@ This verification covered:
 | **LC_STARTUP** | `rainbow(1)` + brightness reset | `ANIM_RAINBOW` 1 cycle + brightness reset | ✅ **IDENTICAL** |
 | **LC_SEARCH_WIFI** | `chase(blue_gradient, ledWait)` | `ANIM_CHASE` blue gradient infinite | ✅ **IDENTICAL** |
 | **LC_NO_WIFI + dive** | `flashAndPauseNextPixel(magenta, 200)` | `ANIM_FLASH_SINGLE` magenta infinite | ✅ **IDENTICAL** |
-| **LC_NONE + circuit breaker** | `flashAndPauseNextPixel(red, 200)` | `ANIM_FLASH_SINGLE` red infinite | ✅ **IDENTICAL** |
+| **LC_NONE + circuit breaker, not diving** | Inline blink with `delay(100)` | `ANIM_BLINK_ALL` 100ms timing | ✅ **IDENTICAL** |
 | **LC_NONE + normal** | Inline blink with `delay(100)` | `ANIM_BLINK_ALL` 100ms timing | ✅ **IDENTICAL** |
 | **lowPowerTest** | `flashAndPauseNextPixel(yellow, 200)` | `ANIM_FLASH_SINGLE` yellow infinite | ✅ **IDENTICAL** |
 | **LC_ALL_OFF** | `strip.fill(0,0,0)` + `show()` | `ANIM_ALL_OFF` immediate | ✅ **IDENTICAL** |
